@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бизнес-зал - Аэропорт "Столичный"</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: #fff;
+            padding: 15px 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #ddd;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 30px;
+            margin-right: 10px;
+            filter: grayscale(100%);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #555;
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        .page-header {
+            background-color: #eee;
+            padding: 80px 5% 60px;
+            text-align: center;
+            margin-bottom: 40px;
+            background-image: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), 
+                              url('https://images.unsplash.com/photo-1556388158-158ea5ccacbd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .page-header h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+        
+        .page-header p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: #555;
+            font-size: 18px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto 60px;
+            padding: 0 5%;
+        }
+        
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ddd;
+            text-align: center;
+        }
+        
+        .lounge-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .feature-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #f0f0f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .feature-icon img {
+            width: 25px;
+            height: 25px;
+            filter: grayscale(100%);
+        }
+        
+        .feature-content h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .feature-content p {
+            color: #666;
+            font-size: 15px;
+        }
+        
+        .lounge-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+        
+        .gallery-item {
+            height: 200px;
+            background-color: #eee;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gallery-item:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+            transition: background 0.3s;
+        }
+        
+        .gallery-item:hover:after {
+            background: rgba(0,0,0,0.1);
+        }
+        
+        .access-section {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            margin-bottom: 50px;
+        }
+        
+        .access-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .access-card {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .access-card h3 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .access-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .price {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #333;
+            color: white;
+            text-decoration: none;
+            border-radius: 3px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #555;
+        }
+        
+        .contact-section {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .contact-section p {
+            max-width: 700px;
+            margin: 0 auto 25px;
+            color: #666;
+        }
+        
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 40px 5%;
+            text-align: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 14px;
+        }
+        
+        .footer-links a:hover {
+            color: #fff;
+        }
+        
+        .copyright {
+            font-size: 13px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            
+            
+            <span>АЭРОПОРТ "СТОЛИЧНЫЙ"</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Главная</a></li>
+                <li><a href="#">Услуги</a></li>
+                <li><a href="#" class="active">Бизнес-зал</a></li>
+                <li><a href="#">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="page-header">
+        <h1>Бизнес-зал премиум класса</h1>
+        <p>Исключительный комфорт и персональный сервис для вашего удобства перед вылетом</p>
+    </section>
+    
+    <div class="container">
+        <h2 class="section-title">Услуги бизнес-зала</h2>
+        
+        <div class="lounge-features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2738/2738730.png" alt="Питание">
+                </div>
+                <div class="feature-content">
+                    <h3>Премиальное питание</h3>
+                    <p>Ресторанное меню с широким выбором блюд и напитков, включая алкогольную продукцию премиум-класса</p>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3050/3050209.png" alt="Wi-Fi">
+                </div>
+                <div class="feature-content">
+                    <h3>Высокоскоростной Wi-Fi</h3>
+                    <p>Безлимитный доступ в интернет с выделенным каналом для комфортной работы</p>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2936/2936886.png" alt="Регистрация">
+                </div>
+                <div class="feature-content">
+                    <h3>Персональная регистрация</h3>
+                    <p>Отдельная стойка регистрации на рейс без очереди с персональным сопровождением</p>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1034/1034153.png" alt="Душ">
+                </div>
+                <div class="feature-content">
+                    <h3>Душевые кабины</h3>
+                    <p>Современные душевые с комплектом банных принадлежностей и косметики</p>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2933/2933245.png" alt="Рабочая зона">
+                </div>
+                <div class="feature-content">
+                    <h3>Рабочие зоны</h3>
+                    <p>Оборудованные рабочие места с принтерами, сканерами и канцелярскими принадлежностями</p>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="ТВ">
+                </div>
+                <div class="feature-content">
+                    <h3>Зона отдыха</h3>
+                    <p>Комфортабельные диваны, телевизоры с международными каналами и подборка прессы</p>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title">Фотогалерея</h2>
+        
+        <div class="lounge-gallery">
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1496417263034-38ec4f0b665a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-156808911972-3d65d104f49d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+        </div>
+        
+        <div class="access-section">
+            <h2 class="section-title">Доступ в бизнес-зал</h2>
+            
+            <div class="access-options">
+                <div class="access-card">
+                    <h3>Разовый доступ</h3>
+                    <p>Идеально для тех, кто путешествует нечасто</p>
+                    <div class="price">5 000 ₽</div>
+                    <a href="#" class="btn">Забронировать</a>
+                </div>
+                
+                <div class="access-card">
+                    <h3>Годовой абонемент</h3>
+                    <p>Экономия до 40% при регулярных перелётах</p>
+                    <div class="price">120 000 ₽</div>
+                    <a href="#" class="btn">Оформить</a>
+                </div>
+                
+                <div class="access-card">
+                    <h3>Корпоративный доступ</h3>
+                    <p>Специальные условия для компаний</p>
+                    <div class="price">Индивидуально</div>
+                    <a href="#" class="btn">Узнать больше</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-section">
+            <h2 class="section-title">Контакты бизнес-зала</h2>
+            <p>Бизнес-зал расположен на 3 этаже терминала A, зона вылета. Работает круглосуточно.</p>
+            <p>Телефон для справок: <strong>+7 (495) 123-45-67</strong></p>
+            <p>Email: <strong>business@capital-airport.ru</strong></p>
+            <a href="#" class="btn" style="margin-top: 20px;">Задать вопрос</a>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-links">
+            <a href="#">О аэропорте</a>
+            <a href="#">Новости</a>
+            <a href="#">Вакансии</a>
+            <a href="#">Контакты</a>
+            <a href="#">Правовая информация</a>
+        </div>
+        <div class="copyright">
+            © 2023 Аэропорт "Столичный". Все права защищены.
+        </div>
+    </footer>
+</body>
+</html>
